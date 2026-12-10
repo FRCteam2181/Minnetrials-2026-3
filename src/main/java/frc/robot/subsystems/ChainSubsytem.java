@@ -27,6 +27,7 @@ import edu.wpi.first.wpilibj.motorcontrol.Spark;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj.DigitalInput;
 import yams.gearing.GearBox;
 import yams.gearing.MechanismGearing;
 import yams.mechanisms.config.ArmConfig;
@@ -44,6 +45,7 @@ import yams.motorcontrollers.local.SparkWrapper;
 public class ChainSubsytem extends SubsystemBase {
     //Create new SparkFlex motorcontroller with the can ID of 5 and type of brushless
      private final SparkFlex spark = new SparkFlex(5, MotorType.kBrushless);
+
 
 
     private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
@@ -79,6 +81,16 @@ public class ChainSubsytem extends SubsystemBase {
 
     private final Arm arm = new Arm(armConfig, motor);
     //Brake Mode means motor will not move when idle
+    private final DigitalInput limitSwitch = new DigitalInput(0);
+    public boolean limitHit(){
+          boolean isTrue = limitSwitch.get();
+          if (isTrue){
+            return true;
+          }
+          else{return false;}
+
+    }
+
 
     public Command set(double dutyCycle) {
         return arm.set(dutyCycle);
