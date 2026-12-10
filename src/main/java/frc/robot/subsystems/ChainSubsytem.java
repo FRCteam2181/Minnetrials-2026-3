@@ -24,6 +24,7 @@ import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj.motorcontrol.Spark;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import yams.gearing.GearBox;
@@ -46,10 +47,10 @@ public class ChainSubsytem extends SubsystemBase {
 
 
     private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
-        .withClosedLoopController(4, 0, 0)
+        .withClosedLoopController(2, 0, 0)
     //.withTrapezoidalProfile(DegreesPerSecond.of(180), DegreesPerSecondPerSecond.of(90))
-      .withSoftLimits(Degrees.of(-30), Degrees.of(100))
-      .withGearing(new MechanismGearing(GearBox.fromReductionStages(4, 4)))
+      .withSoftLimits(Degrees.of(-1000), Degrees.of(1550))
+      .withGearing(new MechanismGearing(GearBox.fromReductionStages(5, 5)))
 //      .withExternalEncoder(armMotor.getAbsoluteEncoder())
       //.withZeroPower(MotorMode.BRAKE)
       //.withTelemetry("ArmMotor", TelemetryVerbosity.HIGH)
@@ -62,8 +63,8 @@ public class ChainSubsytem extends SubsystemBase {
       .withFeedforward(new ArmFeedforward(0, 0, 0, 0))
       .withControlMode(ControlMode.CLOSED_LOOP)
       //.withExternalEncoder(cancoder)
-      .withExternalEncoderGearing(0.5)
-      .withUseExternalFeedbackEncoder(true)
+      //.withExternalEncoderGearing(0.5)
+      //.withUseExternalFeedbackEncoder(true)
       .withStartingPosition(Degrees.of(0))
       .withMomentOfInertia(Meters.of(0.135), Pounds.of(1));
 
@@ -72,7 +73,7 @@ public class ChainSubsytem extends SubsystemBase {
     private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeoVortex(1), smcConfig);
 
     private final ArmConfig armConfig = new ArmConfig()
-        .withHardLimits(Degrees.of(0.0), Degrees.of(90.0))
+        .withHardLimits(Degrees.of(0.0), Degrees.of(1000.0))
         .withLength(Feet.of(3))
         .withTelemetry("PivotSystem", TelemetryVerbosity.HIGH);
 
@@ -92,6 +93,7 @@ public class ChainSubsytem extends SubsystemBase {
     public void periodic() {
     // This method will be called once per scheduler run
     arm.updateTelemetry();
+    SmartDashboard.putNumber("Chain Position", spark.getEncoder().getPosition());
     }
     
     @Override

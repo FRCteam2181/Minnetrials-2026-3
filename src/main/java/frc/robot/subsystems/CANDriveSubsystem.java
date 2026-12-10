@@ -45,6 +45,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
@@ -289,6 +290,8 @@ public class CANDriveSubsystem extends SubsystemBase {
     m_odometry.update(pigeon.getRotation2d(),
             leftFront.getEncoder().getPosition() * DriveConstants.DRIVE_GEAR_RATIO * (DriveConstants.kWheelRadius * 2.0 * Math.PI),
             rightFront.getEncoder().getPosition() * DriveConstants.DRIVE_GEAR_RATIO * (DriveConstants.kWheelRadius * 2.0 * Math.PI));
+            SmartDashboard.putNumber("enconder positionLeft", leftFront.getEncoder().getPosition());
+            SmartDashboard.putNumber("enconder positionRight", rightFront.getEncoder().getPosition());
 
     // if((leftFront.getEncoder().getVelocity()*(DriveConstants.kWheelRadius * 2.0 * Math.PI)/60)*DriveConstants.DRIVE_GEAR_RATIO > testSpeed){
     //   testSpeed = (leftFront.getEncoder().getVelocity()*(DriveConstants.kWheelRadius * 2.0 * Math.PI)/60)*DriveConstants.DRIVE_GEAR_RATIO;

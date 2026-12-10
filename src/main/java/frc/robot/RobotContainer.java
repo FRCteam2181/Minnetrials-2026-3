@@ -60,7 +60,7 @@ public class RobotContainer {
   public RobotContainer() {
     // Set up command bindings
 
-    chain.setDefaultCommand(chain.run(Degrees.of(0.0)));
+    chain.setDefaultCommand(chain.set(0));
 
     configureBindings();
 
@@ -112,8 +112,18 @@ public class RobotContainer {
 
     // rollerintakebutton
     //     .whileTrue(new RollerSuckerCommand(() -> RollerConstants.SUCKER_ROLLER_EJECT_VALUE, () -> 0.0, rollerSubsystem));
-    JoystickButton chainButton = new JoystickButton(buttonBoard,1);
-    chainButton.whileTrue(chain.set(1));
+    JoystickButton chainupButton = new JoystickButton(buttonBoard,1);
+    chainupButton.whileTrue(chain.set(.25));
+
+     JoystickButton chaindownButton = new JoystickButton(buttonBoard,2);
+    chaindownButton.whileTrue(chain.set(-.5));
+    
+    JoystickButton upPositiButton = new JoystickButton(buttonBoard,3);
+    upPositiButton.whileTrue(chain.run(Degrees.of(1000)));  
+
+    JoystickButton downPositiButton = new JoystickButton(buttonBoard,4);
+    downPositiButton.whileTrue(chain.run(Degrees.of(0)));
+
     //     JoystickButton rollerouttakebutton = new JoystickButton(operatorController, 3);        
     //     rollerouttakebutton
     //     .whileTrue(new RollerSpitterCommand(() -> RollerConstants.SPITTER_ROLLER_TOP_EJECT_VALUE, () -> 0.0, () -> RollerConstants.SPITTER_ROLLER_EJECT_VALUE, () -> 0.0, rollerSubsystem));
@@ -130,7 +140,7 @@ public class RobotContainer {
         driveSubsystem));
 
 
-    driverController.a().onTrue(driveSubsystem.resetOdometryCommand(new Pose2d()));
+    driverController.a().onTrue(chain.set(.25));
 
     // Set the default command for the roller subsystem to an instance of
     // RollerCommand with the values provided by the triggers on the operator
